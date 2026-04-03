@@ -425,7 +425,96 @@
       .hero h1 {
         max-width: 100%;
       }
-    }
+    .featured-episode {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.featured-text h4 {
+  font-size: 2rem;
+  color: var(--amarelo);
+  margin-bottom: 12px;
+}
+
+.featured-text p {
+  color: var(--cinza);
+  line-height: 1.8;
+}
+
+.featured-video iframe {
+  width: 100%;
+  min-height: 340px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: var(--sombra);
+}
+
+.media-grid {
+  margin-top: 10px;
+}
+
+.media-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: .28s ease;
+}
+
+.media-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(246,196,69,.35);
+}
+
+.media-thumb {
+  height: 210px;
+  overflow: hidden;
+  background: rgba(255,255,255,.04);
+}
+
+.media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: .35s ease;
+}
+
+.media-card:hover .media-thumb img {
+  transform: scale(1.05);
+}
+
+.media-body {
+  padding: 18px;
+}
+
+.media-body h4 {
+  color: var(--amarelo);
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.media-body p {
+  color: var(--cinza);
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .featured-episode {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-video iframe {
+    min-height: 260px;
+  }
+}
+}
   </style>
 </head>
 <body>
@@ -452,10 +541,10 @@
           <div class="badge">Podcast escolar da Eletro • Mococa</div>
           <h1>Eletro<span>Cast</span></h1>
           <p>
-            Um projeto criado em <strong>2023</strong> por ex-alunos da escola Eletro, em Mococa, e que segue vivo até hoje com a força da equipe formada por <strong>Luca, Samuel, Yuri e Gustavo</strong>. Um espaço de conversa, ideias, bastidores escolares e conteúdo feito com identidade própria.
+            Um projeto criado em <strong>2023</strong> por ex-alunos da escola Eletro, em Mococa, e que segue vivo até hoje com a força da equipe atual formada por <strong>Luca, Samuel, Yuri e Gustavo</strong>. Um espaço de conversa, ideias, bastidores escolares e conteúdo feito com identidade própria.
           </p>
         </div>
-
+        
         <div class="hero-actions fade-in delay-1">
           <a class="cta primary" href="#conteudo">Explorar o projeto</a>
           <a class="cta" href="#contato">Ver redes sociais</a>
@@ -591,46 +680,82 @@
     </section>
 
     <section id="conteudo" class="fade-in delay-3">
-      <div class="section-head">
-        <div>
-          <h3>Conteúdo em destaque</h3>
-        </div>
-        <p>
-          Aqui você pode colocar episódios, quadros, entrevistas, novidades da escola ou qualquer conteúdo que queira destacar na home.
-        </p>
-      </div>
+  <div class="section-head">
+    <div>
+      <h3>Conteúdo em destaque</h3>
+    </div>
+    <p>
+      Aqui entram o último episódio publicado, episódios em evidência e cortes rápidos do Instagram para manter o site sempre atualizado.
+    </p>
+  </div>
 
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="badge">Destaque</div>
-          <h4>Episódios especiais</h4>
-          <p>Reserve este espaço para episódios principais, convidados ou edições comemorativas do projeto.</p>
-        </div>
-        <div class="card">
-          <div class="badge">Bastidores</div>
-          <h4>Vida escolar e produção</h4>
-          <p>Use esse bloco para mostrar o que acontece por trás das gravações e a rotina da equipe.</p>
-        </div>
-        <div class="card">
-          <div class="badge">Novidades</div>
-          <h4>Avisos e atualizações</h4>
-          <p>Divulgue novos episódios, chamadas, projetos paralelos e futuras participações do EletroCast.</p>
-        </div>
-      </div>
+  <div class="featured-episode card">
+    <div class="featured-text">
+      <div class="badge">Último episódio</div>
+      <h4>Eleições escolares 2026 • Debate e bastidores</h4>
+      <p>
+        Episódio mais recente do EletroCast com foco nas eleições, propostas, visão dos alunos e os bastidores do que rolou na escola.
+      </p>
 
-      <div class="note">
-        <strong>Onde colocar seus links:</strong> troque os valores de <strong>href="#"</strong> nos botões do YouTube e Instagram pelos links reais quando você tiver. Pode me mandar depois que eu já encaixo também.
+      <div class="socials" style="margin-top: 18px;">
+        <a class="social-btn" href="https://www.youtube.com/live/_mw99X-Q8iY?si=DX3uQaDV68Fv4Ubd" target="_blank">
+          Assistir no YouTube
+        </a>
       </div>
-    </section>
+    </div>
+
+    <div class="featured-video">
+      <iframe
+        src="https://www.youtube.com/embed/_mw99X-Q8iY"
+        title="Último episódio do EletroCast"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <div style="margin-top: 34px;" class="section-head">
+    <div>
+      <h3 style="font-size: 2rem;">Cortes e destaques</h3>
+    </div>
+    
+  </div>
+
+  <div class="grid grid-3 media-grid">
+    <a class="media-card" href="https://www.instagram.com/reel/DWr_V-LEVA-/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" target="_blank">
+      <div class="media-thumb">
+        <img src="https://via.placeholder.com/600x400/0b1f4d/f6c445?text=Corte+1" alt="Corte das eleições">
+      </div>
+      <div class="media-body">
+        <div class="badge">Instagram</div>
+        <h4>Cortes das eleições</h4>
+        <p>Trecho rápido com os momentos mais fortes do episódio sobre eleições escolares.</p>
+      </div>
+    </a>
+
+  
+    <a class="media-card" href="https://www.youtube.com/live/yHr9UgfYSY4?si=m2Lq2Em550GJSPLV" align="right" target="_blank">
+      <div class="media-thumb">
+        <img src="https://img.youtube.com/vi/yHr9UgfYSY4/hqdefault.jpg" alt="Outro episódio do EletroCast">
+      </div>
+      <div class="media-body">
+        <div class="badge">YouTube</div>
+        <h4>Entrevista especial</h4>
+        <p>Outro episódio importante do projeto, com tema atual e participação marcante.</p>
+      </div>
+    </a>
+  </div>
+
+  
+</section>
 
     <section id="contato" class="fade-in delay-4">
       <div class="section-head">
         <div>
           <h3>Redes e acesso</h3>
         </div>
-        <p>
-          O site já está preparado para apontar para YouTube e Instagram. Por enquanto deixei em formato de placeholder para você só substituir depois.
-        </p>
+ 
       </div>
 
       <div class="card">
