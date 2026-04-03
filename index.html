@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EletroCast | Podcast da Eletrô</title>
+  <style>
+    :root {
+      --azul: #0b1f4d;
+      --azul-2: #132d6b;
+      --azul-3: #081531;
+      --amarelo: #f6c445;
+      --amarelo-2: #ffd968;
+      --branco: #f7f9fc;
+      --cinza: #c9d3ea;
+      --sombra: 0 16px 40px rgba(0, 0, 0, 0.28);
+      --radius: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(246, 196, 69, 0.18), transparent 25%),
+        linear-gradient(180deg, var(--azul-3), var(--azul));
+      color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 34px 34px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .2s; }
+    .delay-2 { animation-delay: .4s; }
+    .delay-3 { animation-delay: .6s; }
+    .delay-4 { animation-delay: .8s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatLoop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(246, 196, 69, 0.15); }
+      50% { box-shadow: 0 0 28px rgba(246, 196, 69, 0.28); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 21, 49, 0.82);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-size: 1.5rem;
+      color: var(--amarelo);
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--amarelo), #ffeb9c);
+      color: var(--azul-3);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: var(--sombra);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .cta,
+    .social-btn,
+    .tab-btn {
+      text-decoration: none;
+      color: var(--branco);
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: .25s ease;
+      background: rgba(255,255,255,0.04);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .cta:hover,
+    .social-btn:hover,
+    .tab-btn:hover,
+    .tab-btn.active {
+      transform: translateY(-2px);
+      background: var(--amarelo);
+      color: var(--azul-3);
+      border-color: transparent;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 72px 0 38px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 34px;
+      align-items: center;
+      min-height: 86vh;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.8rem);
+      line-height: .95;
+      margin-bottom: 18px;
+      max-width: 10ch;
+    }
+
+    .hero h1 span {
+      color: var(--amarelo);
+      text-shadow: 0 0 24px rgba(246, 196, 69, .22);
+    }
+
+    .hero p {
+      max-width: 62ch;
+      color: var(--cinza);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .cta.primary {
+      background: linear-gradient(135deg, var(--amarelo), var(--amarelo-2));
+      color: var(--azul-3);
+      border: none;
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    .mini-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mini-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--cinza);
+      font-size: .95rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--sombra);
+      position: relative;
+      overflow: hidden;
+      animation: floatLoop 4s ease-in-out infinite;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(246, 196, 69, 0.16);
+      top: -70px;
+      right: -50px;
+      filter: blur(10px);
+    }
+
+    .studio-label {
+      font-size: .86rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .changing-bubble {
+      margin-top: 22px;
+      min-height: 88px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8, 21, 49, .75);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--branco);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    section {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h3 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--amarelo);
+    }
+
+    .section-head p {
+      max-width: 64ch;
+      color: var(--cinza);
+      line-height: 1.7;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeInUp .6s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--sombra);
+      transition: .28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(246,196,69,.35);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -40px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(246,196,69,.08);
+    }
+
+    .card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--amarelo);
+    }
+
+    .card p {
+      color: var(--cinza);
+      line-height: 1.7;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .84rem;
+      background: rgba(246,196,69,.14);
+      color: var(--amarelo-2);
+      border: 1px solid rgba(246,196,69,.18);
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .footer {
+      padding: 26px 0 50px;
+      text-align: center;
+      color: var(--cinza);
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--amarelo);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+      color: var(--cinza);
+      line-height: 1.7;
+    }
+
+    .line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      margin: 12px 0 8px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 44px;
+      }
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-badge">E</div>
+        EletroCast
+      </div>
+
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="fade-in">
+          <div class="badge">Podcast escolar da Eletro • Mococa</div>
+          <h1>Eletro<span>Cast</span></h1>
+          <p>
+            Um projeto criado em <strong>2023</strong> por ex-alunos da escola Eletro, em Mococa, e que segue vivo até hoje com a força da equipe formada por <strong>Luca, Samuel, Yuri e Gustavo</strong>. Um espaço de conversa, ideias, bastidores escolares e conteúdo feito com identidade própria.
+          </p>
+        </div>
+
+        <div class="hero-actions fade-in delay-1">
+          <a class="cta primary" href="#conteudo">Explorar o projeto</a>
+          <a class="cta" href="#contato">Ver redes sociais</a>
+        </div>
+
+      </div>
+
+      <div class="hero-card fade-in delay-3">
+        <div class="studio-label">No ar desde 2023</div>
+        <h2>Voz da Eletro com cara de projeto grande</h2>
+        <p style="color: var(--cinza); line-height: 1.7;">
+          Layout com clima de estúdio, abertura suave, troca de abas e animações em loop para deixar o site vivo e com presença.
+        </p>
+
+        <div class="changing-bubble" id="changingBubble">
+          O EletroCast conecta escola, criatividade, produção e presença digital em um único projeto.
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="fade-in delay-1">
+      <div class="section-head">
+        <div>
+          <h3>Sobre o projeto</h3>
+        </div>
+        <p>
+          O EletroCast pertence à escola Eletro, da cidade de Mococa. Nasceu em 2023 e continua em atividade como um projeto que representa continuidade, comunicação e presença dos alunos e ex-alunos na escola.
+        </p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="historia">História</button>
+        <button class="tab-btn" data-tab="missao">Missão</button>
+        <button class="tab-btn" data-tab="identidade">Identidade</button>
+      </div>
+
+      <div class="tab-panel active" id="historia">
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="badge">Origem</div>
+            <h4>Criado por ex-alunos</h4>
+            <p>O projeto surgiu em 2023 com a proposta de transformar ideias escolares em conteúdo com formato moderno, direto e com personalidade.</p>
+          </div>
+          <div class="card">
+            <div class="badge">Continuidade</div>
+            <h4>Permanece até hoje</h4>
+            <p>Mesmo com a passagem do tempo, o EletroCast continua vivo, mostrando que uma boa iniciativa não morre quando tem gente comprometida por trás.</p>
+          </div>
+          <div class="card">
+            <div class="badge">Escola Eletro</div>
+            <h4>Base e pertencimento</h4>
+            <p>O site reforça o vínculo com a escola Eletro de Mococa, deixando claro que o projeto nasceu da comunidade escolar e fala com ela.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="missao">
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="badge">Comunicação</div>
+            <h4>Dar voz à escola</h4>
+            <p>Trazer conversas, ideias e temas que façam sentido para os estudantes, com uma linguagem mais atual e envolvente.</p>
+          </div>
+          <div class="card">
+            <div class="badge">Criatividade</div>
+            <h4>Produção com identidade</h4>
+            <p>Não é só postar conteúdo. É construir uma marca, um visual e uma presença que façam o projeto ser lembrado.</p>
+          </div>
+          <div class="card">
+            <div class="badge">Legado</div>
+            <h4>Seguir relevante</h4>
+            <p>Mostrar que uma ideia boa, quando bem executada, pode continuar forte mesmo com a troca de gerações.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="identidade">
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="badge">Cores</div>
+            <h4>Azul escuro e amarelo</h4>
+            <p>O contraste traz presença, personalidade e um visual marcante, alinhado ao nome EletroCast.</p>
+          </div>
+          <div class="card">
+            <div class="badge">Estilo</div>
+            <h4>Dinâmico e moderno</h4>
+            <p>O site foi pensado para parecer vivo: transições suaves, blocos animados e conteúdo bem distribuído.</p>
+          </div>
+          <div class="card">
+            <div class="badge">Estrutura</div>
+            <h4>Simples de editar</h4>
+            <p>Tudo foi organizado em um único arquivo para facilitar sua vida no VS Code e acelerar a publicação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe" class="fade-in delay-2">
+      <div class="section-head">
+        <div>
+          <h3>Equipe e produção</h3>
+        </div>
+        <p>
+          Os nomes abaixo aparecem como equipe e produção do projeto, reforçando a continuidade do EletroCast e quem segura essa operação no presente.
+        </p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="badge">Equipe</div>
+          <h4>Samuel</h4>
+          <p>Participação, identidade e conexão com a íntegra do projeto.</p>
+        </article>
+
+        <article class="card">
+          <div class="badge">Produção</div>
+          <h4>Luca</h4>
+          <p>Organização de conteúdo, apoio criativo e suporte no funcionamento geral do podcast, conectando o publico e a equipe à um bem maior.</p>
+        </article>
+
+        <article class="card">
+          <div class="badge">Equipe</div>
+          <h4>Yuri</h4>
+          <p>Integração com a proposta do projeto, construção de continuidade junto ao time. Host N°1</p>
+        </article>
+
+        <article class="card">
+          <div class="badge">Produção</div>
+          <h4>Gustavo</h4>
+          <p>Apoio estrutural, bastidores e manutenção do ritmo e da execução do EletroCast.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="conteudo" class="fade-in delay-3">
+      <div class="section-head">
+        <div>
+          <h3>Conteúdo em destaque</h3>
+        </div>
+        <p>
+          Aqui você pode colocar episódios, quadros, entrevistas, novidades da escola ou qualquer conteúdo que queira destacar na home.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="badge">Destaque</div>
+          <h4>Episódios especiais</h4>
+          <p>Reserve este espaço para episódios principais, convidados ou edições comemorativas do projeto.</p>
+        </div>
+        <div class="card">
+          <div class="badge">Bastidores</div>
+          <h4>Vida escolar e produção</h4>
+          <p>Use esse bloco para mostrar o que acontece por trás das gravações e a rotina da equipe.</p>
+        </div>
+        <div class="card">
+          <div class="badge">Novidades</div>
+          <h4>Avisos e atualizações</h4>
+          <p>Divulgue novos episódios, chamadas, projetos paralelos e futuras participações do EletroCast.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Onde colocar seus links:</strong> troque os valores de <strong>href="#"</strong> nos botões do YouTube e Instagram pelos links reais quando você tiver. Pode me mandar depois que eu já encaixo também.
+      </div>
+    </section>
+
+    <section id="contato" class="fade-in delay-4">
+      <div class="section-head">
+        <div>
+          <h3>Redes e acesso</h3>
+        </div>
+        <p>
+          O site já está preparado para apontar para YouTube e Instagram. Por enquanto deixei em formato de placeholder para você só substituir depois.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="badge"></div>
+        <h4>Acesse o EletroCast</h4>
+       
+
+        <div class="socials">
+          <a class="social-btn" href="https://youtube.com/@eletrocast2024?si=BijnTNAubtKA88dy" target="_blank">YouTube</a>
+          <a class="social-btn" href="https://www.instagram.com/eletroocast?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
+        </div>
+
+        <div class="line"></div>
+
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer fade-in delay-4">
+    <section style="padding-bottom: 0;">
+      <p><strong>EletroCast</strong> • Escola Eletro, Mococa • Projeto criado em 2023 e mantido pela equipe atual.</p>
+    </section>
+  </footer>
+
+  <script>
+    const bubbleMessages = [
+      'O EletroCast conecta escola, criatividade, produção e presença digital em um único projeto.',
+      'Criado em 2023 por ex-alunos, o podcast segue firme com nova energia e continuidade.',
+      'Azul escuro e amarelo entregam identidade forte, contraste bonito e cara própria ao projeto.',
+      'O site foi pensado para ser leve, responsivo, animado e fácil de editar no VS Code.'
+    ];
+
+    const bubble = document.getElementById('changingBubble');
+    let bubbleIndex = 0;
+
+    setInterval(() => {
+      bubble.style.opacity = '0';
+      bubble.style.transform = 'translateY(8px)';
+
+      setTimeout(() => {
+        bubbleIndex = (bubbleIndex + 1) % bubbleMessages.length;
+        bubble.textContent = bubbleMessages[bubbleIndex];
+        bubble.style.opacity = '1';
+        bubble.style.transform = 'translateY(0)';
+      }, 300);
+    }, 3500);
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.tab;
+
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabPanels.forEach(panel => panel.classList.remove('active'));
+
+        button.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
